@@ -30,7 +30,7 @@ class CartController extends Controller
         Gate::authorize('create', Loan::class);
 
         $ids = self::ids($request);
-        $books = Book::whereIn('id', $ids)->get();
+        $books = Book::with('category')->whereIn('id', $ids)->get();
 
         if ($request->wantsJson()) {
             return response()->json(['books' => $books, 'count' => $books->count(), 'max' => self::MAX_ITEMS]);

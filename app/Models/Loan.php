@@ -25,6 +25,7 @@ class Loan extends Model
     protected $fillable = [
         'user_id',
         'book_id',
+        'quantity',
         'loan_date',
         'due_date',
         'return_date',
@@ -44,6 +45,7 @@ class Loan extends Model
             'loan_date' => 'date',
             'due_date' => 'date',
             'return_date' => 'date',
+            'quantity' => 'integer',
         ];
     }
 
