@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title ?? 'Sistem Perpustakaan Digital' }} - Perpus Dupat</title>
+    <title>{{ $title ?? 'Sistem Perpustakaan Digital' }} - 24 Library</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -25,7 +25,7 @@
                              alt="Logo SMAN 24" 
                              class="w-9 h-9 rounded-full object-contain bg-white p-0.5 shadow-sm ring-1 ring-white/30 group-hover:scale-105 transition-transform duration-200 shrink-0">
                         <div>
-                            <div class="font-bold text-sm tracking-wide text-white leading-tight">PERPUS DUPAT</div>
+                            <div class="font-bold text-sm tracking-wide text-white leading-tight">24 LIBRARY</div>
                             <div class="text-[11px] text-blue-200/90 font-normal leading-tight mt-0.5">SMA Negeri 24 Bandung</div>
                         </div>
                     </a>
@@ -489,8 +489,6 @@
                                             <h4 class="text-xs font-bold text-slate-900 leading-tight line-clamp-1" x-text="item.title"></h4>
                                             <p class="text-[11px] text-slate-500 truncate" x-text="item.author"></p>
                                             <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400 font-mono">
-                                                <span>Rak: <strong class="text-slate-700" x-text="item.rack_location"></strong></span>
-                                                <span>•</span>
                                                 <span class="text-emerald-700 font-sans font-medium">Tersedia</span>
                                             </div>
                                         </div>

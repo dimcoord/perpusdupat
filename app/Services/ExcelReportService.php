@@ -475,7 +475,7 @@ class ExcelReportService
             $year = (int) ($line['Tahun'] ?? $line['tahun'] ?? $line['Year'] ?? 0);
             $pages = (int) ($line['Jumlah_Halaman'] ?? $line['Halaman'] ?? $line['halaman'] ?? $line['jumlah_halaman'] ?? $line['Pages'] ?? 0);
             $categoryCode = strtolower(trim((string) ($line['Kode_Kategori'] ?? $line['kode_kategori'] ?? $line['Category'] ?? '')));
-            $rackLocation = trim((string) ($line['Lokasi_Rak'] ?? $line['lokasi_rak'] ?? $line['Rack'] ?? ''));
+            $rackLocation = trim((string) ($line['Golongan'] ?? $line['golongan'] ?? $line['Lokasi_Rak'] ?? $line['lokasi_rak'] ?? $line['Rack'] ?? ''));
             $sinopsis = trim((string) ($line['Sinopsis'] ?? $line['sinopsis'] ?? $line['Synopsis'] ?? ''));
             $quantity = (int) ($line['Jumlah'] ?? $line['jumlah'] ?? $line['Qty'] ?? $line['Stock'] ?? 1);
 

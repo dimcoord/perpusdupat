@@ -268,7 +268,6 @@
                                 </p>
                             @endif
                             <div class="pt-1 text-[11px] text-gray-500 space-y-0.5">
-                                <div class="truncate">Rak: <span class="font-semibold text-gray-800">{{ $book->rack_location }}</span></div>
                                 <div class="font-mono text-[10px] text-gray-400">ISBN: {{ $book->isbn }}</div>
                             </div>
                         </div>
@@ -463,12 +462,8 @@
                             </div>
                         </div>
 
-                        <!-- Location & Inventory Badge Grid -->
-                        <div class="grid grid-cols-2 gap-2 text-[11px]">
-                            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                                <div class="text-slate-400 text-[10px]">Lokasi Rak</div>
-                                <div class="font-bold text-[#1a4f8b] mt-0.5" x-text="selectedBook.rack_location || '-'"></div>
-                            </div>
+                        <!-- Inventory Badge -->
+                        <div class="grid grid-cols-1 gap-2 text-[11px]">
                             <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
                                 <div class="text-slate-400 text-[10px]">Status Stok</div>
                                 <div class="font-bold mt-0.5" 

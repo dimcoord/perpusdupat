@@ -329,7 +329,6 @@
                         <th class="py-2.5 px-3 font-bold w-10 text-center">#</th>
                         <th class="py-2.5 px-3 font-bold">Judul Buku</th>
                         <th class="py-2.5 px-3 font-bold w-32">ISBN</th>
-                        <th class="py-2.5 px-3 font-bold w-24">Lokasi Rak</th>
                         <th class="py-2.5 px-3 font-bold w-16 text-center">Jumlah</th>
                         <th class="py-2.5 px-3 font-bold w-32 text-center">Status</th>
                     </tr>
@@ -340,7 +339,6 @@
                             <td class="py-2.5 px-3 text-center font-medium text-slate-500">{{ $i + 1 }}</td>
                             <td class="py-2.5 px-3 font-semibold text-slate-900">{{ $loan->book->title }}</td>
                             <td class="py-2.5 px-3 font-mono text-slate-600 text-[11px]">{{ $loan->book->isbn }}</td>
-                            <td class="py-2.5 px-3 text-slate-700 font-medium">{{ $loan->book->rack_location ?? '-' }}</td>
                             <td class="py-2.5 px-3 text-center font-mono font-bold text-slate-800">{{ $loan->quantity ?? 1 }} eks</td>
                             <td class="py-2.5 px-3 text-center">
                                 <span class="capitalize text-[11px] font-medium text-slate-700">
@@ -352,7 +350,7 @@
                 </tbody>
                 <tfoot>
                     <tr class="border-t-2 border-slate-300 font-bold bg-slate-50/50">
-                        <td colspan="4" class="py-2.5 px-3 text-right text-slate-800">
+                        <td colspan="3" class="py-2.5 px-3 text-right text-slate-800">
                             @if($receipt->isClassLoan())
                                 <span class="mr-2 inline-flex items-center px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px]">Pinjam Kelas: {{ $receipt->class_name }}</span>
                             @endif

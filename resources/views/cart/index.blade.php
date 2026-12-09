@@ -83,7 +83,7 @@
                                 <h4 class="font-bold text-xs sm:text-sm text-slate-900 truncate">{{ $book->title }}</h4>
                                 <div class="text-[11px] text-slate-500 truncate">{{ $book->author }}</div>
                                 <div class="text-[10px] font-mono text-slate-400 mt-0.5">
-                                    ISBN: {{ $book->isbn }} &bull; Rak: <span class="font-semibold text-blue-700">{{ $book->rack_location }}</span> &bull; Stok: <span class="text-emerald-700 font-semibold">{{ $book->available_stock }}</span>
+                                    ISBN: {{ $book->isbn }} &bull; Stok: <span class="text-emerald-700 font-semibold">{{ $book->available_stock }}</span>
                                 </div>
                             </div>
                         </div>

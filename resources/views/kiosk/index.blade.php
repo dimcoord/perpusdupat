@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Kiosk Presensi Mandiri - Perpus Dupat | SMA Negeri 24 Bandung</title>
+    <title>Kiosk Presensi Mandiri - 24 Library | SMA Negeri 24 Bandung</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -244,7 +244,7 @@
                 <img src="/images/logo-sman24.jpg" alt="Logo SMAN 24" class="w-full h-full object-contain">
             </div>
             <div>
-                <h1 class="text-lg font-bold text-slate-900 tracking-tight leading-none">PERPUS DUPAT</h1>
+                <h1 class="text-lg font-bold text-slate-900 tracking-tight leading-none">24 LIBRARY</h1>
                 <p class="text-xs text-slate-500 mt-1">Presensi Kehadiran Siswa &bull; SMA Negeri 24 Bandung</p>
             </div>
         </div>

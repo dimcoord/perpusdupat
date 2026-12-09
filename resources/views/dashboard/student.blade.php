@@ -198,7 +198,6 @@
                                     <p class="text-[11px] text-blue-100/80 line-clamp-2 italic leading-relaxed">{{ $spotlightBook->sinopsis }}</p>
                                 @endif
                                 <div class="pt-1 text-[11px] text-blue-100/80 space-y-0.5">
-                                    <div class="truncate">Rak: <span class="font-semibold text-white">{{ $spotlightBook->rack_location ?? '-' }}</span></div>
                                     <div class="font-mono text-[10px] text-blue-200/80">ISBN: {{ $spotlightBook->isbn }}</div>
                                     @if($spotlightBook->jumlah_halaman)
                                         <div>Halaman: <span class="font-semibold text-white">{{ number_format($spotlightBook->jumlah_halaman) }} hlm</span></div>
@@ -214,8 +213,7 @@
                         </div>
 
                         <!-- Action Link -->
-                        <div class="mt-2.5 sm:mt-4 pt-2.5 sm:pt-4 border-t border-white/15 flex items-center justify-between">
-                            <span class="text-[10px] sm:text-[11px] text-blue-200 font-mono">Rak: {{ $spotlightBook->rack_location ?? '01' }}</span>
+                        <div class="mt-2.5 sm:mt-4 pt-2.5 sm:pt-4 border-t border-white/15 flex items-center justify-end">
                             <button type="button" 
                                     @click="openBookDetail({{ json_encode($spotlightBook) }})" 
                                     class="btn-sheen inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] sm:text-xs shadow-md transition-all active:scale-95">
@@ -384,7 +382,6 @@
                                 </p>
                             @endif
                             <div class="pt-1 text-[10px] sm:text-[11px] text-slate-500 space-y-0.5">
-                                <div class="truncate">Rak: <span class="font-semibold text-slate-800">{{ $book->rack_location ?? '-' }}</span></div>
                                 <div class="font-mono text-[10px] text-slate-400 truncate">ISBN: {{ $book->isbn }}</div>
                                 @if($book->jumlah_halaman)
                                     <div>Halaman: <span class="font-semibold text-slate-700">{{ number_format($book->jumlah_halaman) }} hlm</span></div>
@@ -517,9 +514,6 @@
                                 </div>
                             @endif
                             <div class="min-w-0">
-                                <span class="text-[10px] font-semibold text-[#1a4f8b] uppercase tracking-wide">
-                                    Rak: {{ $loan->book?->rack_location ?? '01' }}
-                                </span>
                                 <h4 class="text-xs sm:text-sm font-bold text-slate-900 leading-snug truncate lg:max-w-sm">
                                     {{ $loan->book?->title ?? '-' }}
                                 </h4>
@@ -648,12 +642,8 @@
                             </div>
                         </div>
 
-                        <!-- Location & Inventory Badge Grid -->
-                        <div class="grid grid-cols-2 gap-2 text-[11px]">
-                            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                                <div class="text-slate-400 text-[10px]">Lokasi Rak</div>
-                                <div class="font-bold text-[#1a4f8b] mt-0.5" x-text="selectedBook.rack_location || '-'"></div>
-                            </div>
+                        <!-- Inventory Badge -->
+                        <div class="grid grid-cols-1 gap-2 text-[11px]">
                             <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
                                 <div class="text-slate-400 text-[10px]">Status Stok</div>
                                 <div class="font-bold mt-0.5" 
