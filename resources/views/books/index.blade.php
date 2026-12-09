@@ -299,7 +299,11 @@
                                 </button>
                             </form>
                         @else
-                            @if($book->available_stock > 0)
+                            @if(auth()->user()->isLulus())
+                                <button type="button" @click="openBookDetail({{ json_encode($book) }})" class="btn-press flex-1 sm:flex-initial text-center px-3 py-1.5 rounded-lg bg-[#1a4f8b] hover:bg-[#153e75] text-white font-medium text-xs shadow-2xs transition active:scale-[0.98]">
+                                    Lihat Detail
+                                </button>
+                            @elseif($book->available_stock > 0)
                                 <button type="button"
                                         x-show="!$store.cart.has({{ $book->id }})"
                                         @click="$store.cart.add({{ json_encode($book) }})"
@@ -513,6 +517,10 @@
                                     </svg>
                                     <span>Edit Buku</span>
                                 </a>
+                            @elseif(auth()->user()->isLulus())
+                                <span class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-medium text-[11px]">
+                                    Mode Alumni (Hanya Lihat)
+                                </span>
                             @else
                                 <template x-if="selectedBook.available_stock > 0">
                                     <button type="button" 

@@ -68,6 +68,23 @@
     }
 }">
 
+    @if(auth()->user()->isLulus())
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 shadow-xs">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+            </div>
+            <div>
+                <div class="text-xs font-bold text-amber-900">Status Akun: Siswa Lulus (Alumni)</div>
+                <p class="text-xs text-amber-800/90 mt-0.5 leading-relaxed">
+                    Anda tetap dapat masuk ke portal untuk melihat katalog buku serta riwayat peminjaman dan kunjungan, namun fitur peminjaman buku sudah dinonaktifkan.
+                </p>
+            </div>
+        </div>
+    @endif
+
     <!-- 1. HERO SECTION: Bookstore & Library Showcase (SMAN 24 Identity, Clean without AI/LAN Badges) -->
     <section class="relative rounded-3xl bg-gradient-to-br from-[#0c2347] via-[#153e75] to-[#1e5692] text-white overflow-hidden shadow-xl border border-blue-900/40 scroll-reveal">
         <!-- Decorative Ambient Geometric Wave & Backlight -->

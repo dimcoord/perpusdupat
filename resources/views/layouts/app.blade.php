@@ -57,6 +57,12 @@
                                     <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-amber-400 rounded-full shadow-xs"></span>
                                 @endif
                             </a>
+                            <a href="{{ route('students.index') }}" class="relative h-16 flex items-center text-sm font-medium transition {{ request()->routeIs('students.*') ? 'text-white font-semibold' : 'text-blue-100/75 hover:text-white' }}">
+                                <span>Data Siswa</span>
+                                @if(request()->routeIs('students.*'))
+                                    <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-amber-400 rounded-full shadow-xs"></span>
+                                @endif
+                            </a>
                             <a href="{{ route('kiosk.index') }}" target="_blank" class="relative h-16 flex items-center text-sm font-medium text-blue-100/75 hover:text-white transition">
                                 <span>Buka Kiosk Mandiri</span>
                             </a>
@@ -91,8 +97,8 @@
 
                 <!-- Right Actions: User Menu & Mobile Toggle -->
                 <div class="flex items-center gap-2 sm:gap-4">
-                    <!-- Keranjang Pinjam Buku Button (Hanya Siswa) -->
-                    @if(auth()->user()?->isMurid())
+                    <!-- Keranjang Pinjam Buku Button (Hanya Siswa Aktif) -->
+                    @if(auth()->user()?->isMurid() && !auth()->user()?->isLulus())
                         <button type="button" 
                                 @click="$store.cart.open()" 
                                 class="relative p-2 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 transition focus:outline-none flex items-center gap-1.5 group active:scale-95"
@@ -217,6 +223,14 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                     </svg>
                     <span>Kunjungan Siswa</span>
+                </a>
+                <a href="{{ route('students.index') }}"
+                   @click="mobileNav = false"
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition {{ request()->routeIs('students.*') ? 'bg-white/20 text-white font-semibold' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Data Siswa</span>
                 </a>
             @else
                 <a href="{{ route('student.dashboard') }}"

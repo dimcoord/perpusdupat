@@ -133,6 +133,16 @@ class LoanController extends Controller
             $borrower = $currentUser;
         }
 
+        // Siswa berstatus Lulus (Alumni) tidak dapat meminjam buku
+        if ($borrower->isMurid() && $borrower->isLulus()) {
+            return $this->fail(
+                $request,
+                $currentUser->isMurid()
+                    ? 'Akun Anda berstatus Lulus (Alumni) sehingga hanya dapat melihat-lihat dan tidak dapat meminjam buku.'
+                    : "Siswa {$borrower->name} berstatus Lulus (Alumni) dan tidak dapat meminjam buku."
+            );
+        }
+
         // Siswa tidak bisa mengajukan peminjaman jika peminjaman sebelumnya belum selesai
         if ($borrower->isMurid() && $borrower->hasUnfinishedLoans()) {
             return $this->fail(

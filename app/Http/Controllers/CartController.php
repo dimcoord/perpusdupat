@@ -45,6 +45,10 @@ class CartController extends Controller
 
         $ids = self::ids($request);
 
+        if ($request->user()?->isLulus()) {
+            return $this->respond($request, false, 'Akun berstatus Lulus (Alumni) hanya dapat melihat katalog dan tidak dapat meminjam buku.', count($ids));
+        }
+
         if ($request->user()?->isMurid() && $request->user()->hasUnfinishedLoans()) {
             return $this->respond($request, false, 'Anda belum dapat menambahkan buku ke keranjang karena masih memiliki peminjaman yang belum selesai.', count($ids));
         }
