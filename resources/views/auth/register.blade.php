@@ -28,12 +28,31 @@
               { value: 'XI', label: 'Kelas XI', desc: 'Rombel A – L' },
               { value: 'XII', label: 'Kelas XII', desc: 'Rombel A – J' }
           ],
+          fromKiosk: @js(request('from') === 'kiosk' || old('from') === 'kiosk'),
+          idleSeconds: 120,
+          resetIdleTimer() {
+              this.idleSeconds = 120;
+          },
           get availableLetters() {
               const base = ['A','B','C','D','E','F','G','H','I','J'];
               return this.kelasTingkat === 'XI' ? [...base, 'K', 'L'] : base;
           }
       }"
-      x-init="setTimeout(() => mounted = true, 50)">
+      @keydown.window="resetIdleTimer()"
+      @mousemove.window="resetIdleTimer()"
+      @touchstart.window="resetIdleTimer()"
+      @input.window="resetIdleTimer()"
+      x-init="
+          setTimeout(() => mounted = true, 50);
+          if (fromKiosk) {
+              setInterval(() => {
+                  idleSeconds--;
+                  if (idleSeconds <= 0) {
+                      window.location.href = '{{ route('kiosk.index') }}';
+                  }
+              }, 1000);
+          }
+      ">
 
     <!-- Animated Ambient Background Glow -->
     <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -115,6 +134,21 @@
         <!-- RIGHT COLUMN: Registration Form -->
         <div class="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between bg-white overflow-y-auto max-h-[94vh]">
             <div>
+                @if(request('from') === 'kiosk' || old('from') === 'kiosk')
+                    <div class="mb-3 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <a href="{{ route('kiosk.index') }}"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            <span>Kembali ke Kiosk</span>
+                        </a>
+                        <span class="text-[11px] text-slate-400 font-mono">
+                            Otomatis kembali: <span class="font-semibold text-slate-600" x-text="idleSeconds + 'd'"></span>
+                        </span>
+                    </div>
+                @endif
+
                 <!-- Form Heading -->
                 <div class="mb-4">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Daftar Akun Siswa Baru</h2>
@@ -461,10 +495,15 @@
                         </button>
                     </div>
 
-                    <!-- Login Link -->
+                    <!-- Login / Back Link -->
                     <div class="text-center pt-2 text-xs text-slate-500">
-                        Sudah memiliki akun perpustakaan? 
-                        <a href="{{ route('login') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">Masuk di sini &rarr;</a>
+                        @if(request('from') === 'kiosk' || old('from') === 'kiosk')
+                            Sudah memiliki akun?
+                            <a href="{{ route('kiosk.index') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">&larr; Kembali ke Kiosk</a>
+                        @else
+                            Sudah memiliki akun perpustakaan?
+                            <a href="{{ route('login') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">Masuk di sini &rarr;</a>
+                        @endif
                     </div>
                 </form>
             </div>

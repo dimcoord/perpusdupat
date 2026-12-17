@@ -198,6 +198,14 @@ test('registration rejects invalid email formats without proper domain', functio
     }
 });
 
+test('registration screen from kiosk shows back to kiosk button', function () {
+    $response = $this->get(route('register', ['from' => 'kiosk']));
+
+    $response->assertStatus(200);
+    $response->assertSee('Kembali ke Kiosk');
+    $response->assertSee(route('kiosk.index'), false);
+});
+
 test('student registering from kiosk is redirected back to kiosk without saving session', function () {
     $response = $this->post('/register', [
         'from' => 'kiosk',

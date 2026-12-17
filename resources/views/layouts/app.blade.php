@@ -63,9 +63,6 @@
                                     <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-amber-400 rounded-full shadow-xs"></span>
                                 @endif
                             </a>
-                            <a href="{{ route('kiosk.index') }}" target="_blank" class="relative h-16 flex items-center text-sm font-medium text-blue-100/75 hover:text-white transition">
-                                <span>Buka Kiosk Mandiri</span>
-                            </a>
                         @else
                             <a href="{{ route('student.dashboard') }}" class="relative h-16 flex items-center text-sm font-medium transition {{ request()->routeIs('student.dashboard') ? 'text-white font-semibold' : 'text-blue-100/75 hover:text-white' }}">
                                 <span>Beranda</span>
@@ -280,16 +277,7 @@
             @endif
 
             <div class="pt-2 border-t border-white/15 flex items-center justify-between">
-                @if(auth()->user()->isPustakawan())
-                    <a href="{{ route('kiosk.index') }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-white/10 hover:bg-white/20 transition">
-                        <svg class="w-3.5 h-3.5 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>Buka Kiosk Mandiri</span>
-                    </a>
-                @else
-                    <span class="text-xs text-blue-200 truncate">{{ auth()->user()->name }}</span>
-                @endif
+                <span class="text-xs text-blue-200 truncate">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-300 hover:text-white hover:bg-rose-500/20 transition">
