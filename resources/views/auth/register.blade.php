@@ -13,6 +13,12 @@
           mounted: false,
           showPassword: false,
           showConfirmPassword: false,
+          emailValue: @js(old('email', '')),
+          get emailInvalid() {
+              const val = this.emailValue.trim();
+              if (!val) return false;
+              return !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(val);
+          },
           kelasTingkat: @js(old('kelas_tingkat', '')),
           kelasHuruf: @js(old('kelas_huruf', '')),
           tingkatOpen: false,
@@ -22,12 +28,31 @@
               { value: 'XI', label: 'Kelas XI', desc: 'Rombel A – L' },
               { value: 'XII', label: 'Kelas XII', desc: 'Rombel A – J' }
           ],
+          fromKiosk: @js(request('from') === 'kiosk' || old('from') === 'kiosk'),
+          idleSeconds: 120,
+          resetIdleTimer() {
+              this.idleSeconds = 120;
+          },
           get availableLetters() {
               const base = ['A','B','C','D','E','F','G','H','I','J'];
               return this.kelasTingkat === 'XI' ? [...base, 'K', 'L'] : base;
           }
       }"
-      x-init="setTimeout(() => mounted = true, 50)">
+      @keydown.window="resetIdleTimer()"
+      @mousemove.window="resetIdleTimer()"
+      @touchstart.window="resetIdleTimer()"
+      @input.window="resetIdleTimer()"
+      x-init="
+          setTimeout(() => mounted = true, 50);
+          if (fromKiosk) {
+              setInterval(() => {
+                  idleSeconds--;
+                  if (idleSeconds <= 0) {
+                      window.location.href = '{{ route('kiosk.index') }}';
+                  }
+              }, 1000);
+          }
+      ">
 
     <!-- Animated Ambient Background Glow -->
     <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
@@ -109,6 +134,21 @@
         <!-- RIGHT COLUMN: Registration Form -->
         <div class="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between bg-white overflow-y-auto max-h-[94vh]">
             <div>
+                @if(request('from') === 'kiosk' || old('from') === 'kiosk')
+                    <div class="mb-3 flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <a href="{{ route('kiosk.index') }}"
+                           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            <span>Kembali ke Kiosk</span>
+                        </a>
+                        <span class="text-[11px] text-slate-400 font-mono">
+                            Otomatis kembali: <span class="font-semibold text-slate-600" x-text="idleSeconds + 'd'"></span>
+                        </span>
+                    </div>
+                @endif
+
                 <!-- Form Heading -->
                 <div class="mb-4">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Daftar Akun Siswa Baru</h2>
@@ -120,6 +160,9 @@
                 <!-- Registration Form -->
                 <form method="POST" action="{{ route('register') }}" class="space-y-3">
                     @csrf
+                    @if(request('from') === 'kiosk' || old('from') === 'kiosk')
+                        <input type="hidden" name="from" value="kiosk">
+                    @endif
 
                     <!-- Nama Lengkap -->
                     <div>
@@ -146,12 +189,12 @@
                         @enderror
                     </div>
 
-                    <!-- Grid NIS & No. HP -->
+                    <!-- Grid NISN & No. HP -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <!-- NIS -->
+                        <!-- NISN -->
                         <div>
                             <label for="nis_nip" class="block text-xs font-semibold text-slate-700 mb-1">
-                                NIS (Nomor Induk Siswa) <span class="text-rose-500">*</span>
+                                NISN (Nomor Induk Siswa Nasional) <span class="text-rose-500">*</span>
                             </label>
                             <div class="relative input-interactive rounded-xl group">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#1a4f8b] group-focus-within:scale-110 transition-all duration-200">
@@ -356,11 +399,17 @@
                             <input type="email"
                                    name="email"
                                    id="email"
-                                   value="{{ old('email') }}"
+                                   x-model="emailValue"
                                    required
+                                   pattern="^[^@\s]+@[^@\s]+\.[^@\s]{2,}$"
+                                   title="Masukkan alamat email yang valid (contoh: nama@email.com)"
                                    placeholder="nama@email.com"
+                                   :class="emailInvalid ? 'border-rose-400 ring-2 ring-rose-100' : ''"
                                    class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#1a4f8b]/20 focus:border-[#1a4f8b] outline-none transition-all duration-200 bg-slate-50/60 hover:bg-white focus:bg-white @error('email') border-rose-400 ring-2 ring-rose-100 @enderror">
                         </div>
+                        <p x-cloak x-show="emailInvalid" class="text-xs text-rose-600 mt-1">
+                            Format email tidak valid. Gunakan format lengkap, misalnya nama@email.com.
+                        </p>
                         @error('email')
                             <p class="text-xs text-rose-600 mt-1">{{ $message }}</p>
                         @enderror
@@ -446,10 +495,15 @@
                         </button>
                     </div>
 
-                    <!-- Login Link -->
+                    <!-- Login / Back Link -->
                     <div class="text-center pt-2 text-xs text-slate-500">
-                        Sudah memiliki akun perpustakaan? 
-                        <a href="{{ route('login') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">Masuk di sini &rarr;</a>
+                        @if(request('from') === 'kiosk' || old('from') === 'kiosk')
+                            Sudah memiliki akun?
+                            <a href="{{ route('kiosk.index') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">&larr; Kembali ke Kiosk</a>
+                        @else
+                            Sudah memiliki akun perpustakaan?
+                            <a href="{{ route('login') }}" class="font-semibold text-[#1a4f8b] hover:text-[#102a54] hover:underline transition">Masuk di sini &rarr;</a>
+                        @endif
                     </div>
                 </form>
             </div>

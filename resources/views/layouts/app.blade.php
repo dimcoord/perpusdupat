@@ -63,9 +63,6 @@
                                     <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-amber-400 rounded-full shadow-xs"></span>
                                 @endif
                             </a>
-                            <a href="{{ route('kiosk.index') }}" target="_blank" class="relative h-16 flex items-center text-sm font-medium text-blue-100/75 hover:text-white transition">
-                                <span>Buka Kiosk Mandiri</span>
-                            </a>
                         @else
                             <a href="{{ route('student.dashboard') }}" class="relative h-16 flex items-center text-sm font-medium transition {{ request()->routeIs('student.dashboard') ? 'text-white font-semibold' : 'text-blue-100/75 hover:text-white' }}">
                                 <span>Beranda</span>
@@ -137,7 +134,7 @@
                         <div x-show="open" x-transition.origin.top.right class="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-xl border border-slate-200 py-1.5 text-sm text-slate-700 z-50 divide-y divide-slate-100" style="display: none;">
                             <div class="px-4 py-2.5">
                                 <div class="font-medium text-slate-900 text-xs truncate">{{ auth()->user()->name }}</div>
-                                <div class="text-[11px] text-slate-400 font-mono mt-0.5">NIS/NIP: {{ auth()->user()->nis_nip }}</div>
+                                <div class="text-[11px] text-slate-400 font-mono mt-0.5">NISN/NIP: {{ auth()->user()->nis_nip }}</div>
                                 <span class="inline-flex mt-1.5 items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-[#1a4f8b] border border-blue-200">
                                     {{ strtoupper(auth()->user()->role) }}
                                 </span>
@@ -280,16 +277,7 @@
             @endif
 
             <div class="pt-2 border-t border-white/15 flex items-center justify-between">
-                @if(auth()->user()->isPustakawan())
-                    <a href="{{ route('kiosk.index') }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-white/10 hover:bg-white/20 transition">
-                        <svg class="w-3.5 h-3.5 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                        <span>Buka Kiosk Mandiri</span>
-                    </a>
-                @else
-                    <span class="text-xs text-blue-200 truncate">{{ auth()->user()->name }}</span>
-                @endif
+                <span class="text-xs text-blue-200 truncate">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-300 hover:text-white hover:bg-rose-500/20 transition">
